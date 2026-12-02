@@ -16,12 +16,57 @@ let package = Package(
         .library(name: "Environment Core", targets: ["Environment Core"]),
 
         .library(name: "Environment", targets: ["Environment"]),
+        .library(name: "Issue Reporting", targets: ["Issue Reporting"]),
+        .library(name: "Issue Reporting Apple Testing", targets: ["Issue Reporting Apple Testing"]),
+    ],
+    traits: [
+        .trait(
+            name: "Test",
+            description: "Issue Reporting: issues from library code reach the running test, or standard output"
+        ),
+        .trait(
+            name: "AppleTesting",
+            description: "Records reported issues into Apple's Swift Testing",
+            enabledTraits: ["Test"]
+        ),
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/kernel", branch: "main"),
+        .package(
+            url: "https://github.com/rule-codes/kernel",
+            branch: "main",
+            traits: [.defaults, .trait(name: "Loader", condition: .when(traits: ["Test"]))]
+        ),
+        .package(url: "https://github.com/rule-codes/test", branch: "main"),
+        .package(url: "https://github.com/rule-codes/source", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-9899", branch: "main"),
     ],
     targets: [
+        .target(
+            name: "Issue Reporting",
+            dependencies: [
+                .target(name: "Environment"),
+                .product(name: "Test", package: "test"),
+                .product(name: "Source", package: "source"),
+                .product(name: "Loader", package: "kernel"),
+            ]
+        ),
+        .target(
+            name: "Issue Reporting Apple Testing",
+            dependencies: [
+                .target(name: "Issue Reporting"),
+                .product(name: "Test", package: "test"),
+                .product(name: "Test Apple", package: "test"),
+            ]
+        ),
+        .testTarget(
+            name: "Issue Reporting Tests",
+            dependencies: [
+                .target(name: "Issue Reporting"),
+                .target(name: "Issue Reporting Apple Testing"),
+                .product(name: "Test", package: "test"),
+                .product(name: "Source", package: "source"),
+            ]
+        ),
         .target(
             name: "Environment Core",
             dependencies: [],
