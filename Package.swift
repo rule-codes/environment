@@ -19,7 +19,6 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/kernel", branch: "main"),
-        .package(url: "https://github.com/rule-codes/strings", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-9899", branch: "main"),
     ],
     targets: [
@@ -38,8 +37,8 @@ let package = Package(
                     condition: .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux, .windows])
                 ),
                 .product(
-                    name: "Strings",
-                    package: "strings",
+                    name: "ISO 9899 String",
+                    package: "iso-9899",
                     condition: .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux, .windows])
                 ),
                 .product(name: "ISO 9899", package: "iso-9899", condition: .when(platforms: [.wasi])),
