@@ -22,14 +22,14 @@
                 let rawValue: [UInt8] = [0x76, 0x61, 0x6C, 0xFF, 0x00]
 
                 rawValue.withUnsafeBufferPointer { buffer in
-                    buffer.baseAddress!.withMemoryRebound(
+                    unsafe buffer.baseAddress!.withMemoryRebound(
                         to: CChar.self,
                         capacity: buffer.count
                     ) { cString in
-                        _ = setenv(name, cString, 1)
+                        _ = unsafe setenv(name, cString, 1)
                     }
                 }
-                defer { _ = unsetenv(name) }
+                defer { _ = unsafe unsetenv(name) }
 
                 let all = Environment.read.all()
 
