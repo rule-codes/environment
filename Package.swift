@@ -12,20 +12,18 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-
-        .library(name: "Environment Core", targets: ["Environment Core"]),
-
         .library(name: "Environment", targets: ["Environment"]),
-        .library(name: "Issue Reporting", targets: ["Issue Reporting"]),
-        .library(name: "Issue Reporting Apple Testing", targets: ["Issue Reporting Apple Testing"]),
+        .library(name: "Environment Test", targets: ["Environment Test"]),
+        .library(name: "Environment Test Apple", targets: ["Environment Test Apple"]),
     ],
     traits: [
         .trait(
             name: "Test",
-            description: "Issue Reporting: issues from library code reach the running test, or standard output"
+            description:
+                "Environment Test: issues from library code reach the running test, or standard output"
         ),
         .trait(
-            name: "AppleTesting",
+            name: "TestApple",
             description: "Records reported issues into Apple's Swift Testing",
             enabledTraits: ["Test"]
         ),
@@ -42,7 +40,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Issue Reporting",
+            name: "Environment Test",
             dependencies: [
                 .target(name: "Environment"),
                 .product(name: "Test", package: "test"),
@@ -51,31 +49,25 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Issue Reporting Apple Testing",
+            name: "Environment Test Apple",
             dependencies: [
-                .target(name: "Issue Reporting"),
+                .target(name: "Environment Test"),
                 .product(name: "Test", package: "test"),
                 .product(name: "Test Apple", package: "test"),
             ]
         ),
         .testTarget(
-            name: "Issue Reporting Tests",
+            name: "Environment Test Tests",
             dependencies: [
-                .target(name: "Issue Reporting"),
-                .target(name: "Issue Reporting Apple Testing"),
+                .target(name: "Environment Test"),
+                .target(name: "Environment Test Apple"),
                 .product(name: "Test", package: "test"),
                 .product(name: "Source", package: "source"),
             ]
         ),
         .target(
-            name: "Environment Core",
-            dependencies: [],
-            path: "Sources/Environment Core"
-        ),
-        .target(
             name: "Environment",
             dependencies: [
-                .target(name: "Environment Core"),
                 .product(
                     name: "Kernel",
                     package: "kernel",
@@ -87,13 +79,6 @@ let package = Package(
                     condition: .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux, .windows])
                 ),
                 .product(name: "ISO 9899", package: "iso-9899", condition: .when(platforms: [.wasi])),
-            ],
-            path: "Sources/Environment"
-        ),
-        .testTarget(
-            name: "Environment Core Tests",
-            dependencies: [
-                .target(name: "Environment Core")
             ]
         ),
         .testTarget(
@@ -107,17 +92,15 @@ let package = Package(
 )
 
 for target in package.targets where ![.system, .binary, .plugin, .macro].contains(target.type) {
-    let ecosystem: [SwiftSetting] = [
-        .strictMemorySafety(),
-        .enableUpcomingFeature("ExistentialAny"),
-        .enableUpcomingFeature("InternalImportsByDefault"),
-        .enableUpcomingFeature("MemberImportVisibility"),
-        .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
-        .enableExperimentalFeature("Lifetimes"),
-        .enableUpcomingFeature("InferIsolatedConformances"),
-    ]
-
-    let package: [SwiftSetting] = []
-
-    target.swiftSettings = (target.swiftSettings ?? []) + ecosystem + package
+    target.swiftSettings =
+        (target.swiftSettings ?? []) + [
+            .strictMemorySafety(),
+            .enableUpcomingFeature("ExistentialAny"),
+            .enableUpcomingFeature("InternalImportsByDefault"),
+            .enableUpcomingFeature("MemberImportVisibility"),
+            .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+            .enableUpcomingFeature("InferIsolatedConformances"),
+            .enableExperimentalFeature("Lifetimes"),
+            .treatAllWarnings(as: .error),
+        ]
 }

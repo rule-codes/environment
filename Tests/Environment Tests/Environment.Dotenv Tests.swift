@@ -1,4 +1,4 @@
-import Environment_Core
+import Environment
 import Testing
 
 enum `Environment.Dotenv Tests` {}

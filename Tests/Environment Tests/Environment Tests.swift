@@ -49,18 +49,15 @@ extension `Environment Tests` {
         func `Snapshot typed accessors`() {
             let snapshot = Environment.Snapshot([
                 "TEXT": "value",
-                "NUMBER": "42",
                 "TRUE": "YeS",
                 "FALSE": "off",
                 "URL": "https://example.com",
             ])
 
             #expect(snapshot.string("TEXT") == "value")
-            #expect(snapshot.int("NUMBER") == 42)
             #expect(snapshot.bool("TRUE") == true)
             #expect(snapshot.bool("FALSE") == false)
             #expect(snapshot.url("URL") == "https://example.com")
-            #expect(snapshot.int("TEXT") == nil)
             #expect(snapshot.bool("TEXT") == nil)
         }
 
@@ -73,7 +70,7 @@ extension `Environment Tests` {
             } catch {}
             #expect(Environment.read(testName) == nil)
 
-            Environment.withOverlay([testName: "overlay_value"]) {
+            Environment.overlay([testName: "overlay_value"]) {
 
                 #expect(Environment.task.read(testName) == "overlay_value")
 

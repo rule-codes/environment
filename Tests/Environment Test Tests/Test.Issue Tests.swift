@@ -1,21 +1,19 @@
 #if Test
-    import Issue_Reporting
-    import Issue_Reporting_Apple_Testing
+    import Environment_Test
+    import Environment_Test_Apple
     import Test
     import Testing
 
-    enum `Test.Issue.Reporter Tests` {}
+    enum `Test.Issue Tests` {}
 
-    extension `Test.Issue.Reporter Tests` {
+    extension `Test.Issue Tests` {
         @Suite
         struct Test {
-            #if AppleTesting
+            #if TestApple
                 @Test
                 func `a reported issue reaches the running test through the adapter it finds by itself`() {
                     withKnownIssue {
-                        Test::Test.Issue.Reporter.report(
-                            Test::Test.Issue(kind: .unconditional(Test::Test.Text("reported from library code")))
-                        )
+                        Test::Test.Issue(kind: .unconditional(Test::Test.Text("reported from library code"))).report()
                     } matching: { issue in
                         issue.description.contains("reported from library code")
                     }
@@ -24,7 +22,7 @@
 
             @Test
             func `a test process knows it is one`() {
-                #expect(Test::Test.Issue.Reporter.isTesting)
+                #expect(Test::Test.isTesting)
             }
         }
     }

@@ -1,10 +1,8 @@
-public import Environment_Core
-
 extension Environment {
 
     @TaskLocal
     @usableFromInline
-    internal static var overlay: Snapshot?
+    internal static var layer: Snapshot?
 }
 
 extension Environment {
@@ -23,7 +21,7 @@ extension Environment {
 extension Environment.Task {
 
     public func read(_ name: Swift.String) -> Swift.String? {
-        if let overlay = Environment.overlay {
+        if let overlay = Environment.layer {
             if let value = overlay.values[name] {
                 return value
             }
@@ -32,14 +30,14 @@ extension Environment.Task {
     }
 
     public func isSet(_ name: Swift.String) -> Bool {
-        if let overlay = Environment.overlay, overlay.values[name] != nil {
+        if let overlay = Environment.layer, overlay.values[name] != nil {
             return true
         }
         return Environment.read.isSet(name)
     }
 
     public func overlay() -> Environment.Snapshot? {
-        Environment.overlay
+        Environment.layer
     }
 }
 
@@ -49,7 +47,7 @@ extension Environment.Task {
 
         public func all() -> [Swift.String: Swift.String] {
             var result = Environment.read.all()
-            if let overlay = Environment.overlay {
+            if let overlay = Environment.layer {
                 for (key, value) in overlay.values {
                     result[key] = value
                 }
@@ -59,7 +57,7 @@ extension Environment.Task {
 
         public func effective() -> Environment.Snapshot {
             var result = Environment.Snapshot.current()
-            if let overlay = Environment.overlay {
+            if let overlay = Environment.layer {
                 for (key, value) in overlay.values {
                     result.values[key] = value
                 }
@@ -72,12 +70,12 @@ extension Environment.Task {
 
 extension Environment {
 
-    public static func withOverlay<R: Sendable, E: Swift.Error>(
+    public static func overlay<R: Sendable, E: Swift.Error>(
         _ values: [Swift.String: Swift.String],
         perform body: () async throws(E) -> R
     ) async throws(E) -> R {
 
-        let result: Result<R, E> = await $overlay.withValue(
+        let result: Result<R, E> = await $layer.withValue(
             Snapshot(values),
             operation: {
                 do throws(E) {
@@ -90,12 +88,12 @@ extension Environment {
         return try result.get()
     }
 
-    public static func withOverlay<R, E: Swift.Error>(
+    public static func overlay<R, E: Swift.Error>(
         _ values: [Swift.String: Swift.String],
         perform body: () throws(E) -> R
     ) throws(E) -> R {
 
-        let result: Result<R, E> = $overlay.withValue(
+        let result: Result<R, E> = $layer.withValue(
             Snapshot(values),
             operation: {
                 do throws(E) {

@@ -1,6 +1,5 @@
 #if !os(WASI)
 
-    public import Environment_Core
     public import Kernel
     internal import Synchronization
 
@@ -23,16 +22,8 @@
             _ name: Swift.String,
             to value: Swift.String
         ) throws(Kernel.Environment.Error) {
-            try set(name, to: value, overwrite: true)
-        }
-
-        public func set(
-            _ name: Swift.String,
-            to value: Swift.String,
-            overwrite: Bool
-        ) throws(Kernel.Environment.Error) {
             try Environment.lock.withLock { _ throws(Kernel.Environment.Error) in
-                unsafe try Kernel.Environment.set(name, to: value, overwrite: overwrite)
+                unsafe try Kernel.Environment.set(name, to: value, overwrite: true)
             }
         }
 

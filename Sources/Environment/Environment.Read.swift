@@ -1,4 +1,3 @@
-public import Environment_Core
 internal import Synchronization
 
 #if os(WASI)
