@@ -34,7 +34,11 @@ let package = Package(
             branch: "main",
             traits: [.defaults, .trait(name: "Loader", condition: .when(traits: ["Test"]))]
         ),
-        .package(url: "https://github.com/rule-codes/test", branch: "main"),
+        .package(
+            url: "https://github.com/rule-codes/test",
+            branch: "main",
+            traits: [.defaults, .trait(name: "Text", condition: .when(traits: ["TestApple"]))]
+        ),
         .package(url: "https://github.com/rule-codes/source", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-9899", branch: "main", traits: ["String"]),
     ],
