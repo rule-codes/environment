@@ -36,7 +36,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/test", branch: "main"),
         .package(url: "https://github.com/rule-codes/source", branch: "main"),
-        .package(url: "https://github.com/rule-codes/iso-9899", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-9899", branch: "main", traits: ["String"]),
     ],
     targets: [
         .target(
