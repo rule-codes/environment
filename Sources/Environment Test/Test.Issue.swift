@@ -1,5 +1,5 @@
 #if Test
-    internal import Loader
+    internal import Kernel_Loader
     public import Test
 
     extension Test.Issue {

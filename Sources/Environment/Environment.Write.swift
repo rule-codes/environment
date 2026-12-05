@@ -23,7 +23,7 @@
             to value: Swift.String
         ) throws(Kernel.Environment.Error) {
             try Environment.lock.withLock { _ throws(Kernel.Environment.Error) in
-                unsafe try Kernel.Environment.set(name, to: value, overwrite: true)
+                unsafe try Kernel.Environment.set(name, to: value, existing: true ? .replaced : .kept)
             }
         }
 

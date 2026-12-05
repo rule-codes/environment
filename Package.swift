@@ -45,7 +45,7 @@ let package = Package(
                 .target(name: "Environment"),
                 .product(name: "Test", package: "test"),
                 .product(name: "Source", package: "source"),
-                .product(name: "Loader", package: "kernel"),
+                .product(name: "Kernel Loader", package: "kernel"),
             ]
         ),
         .target(
