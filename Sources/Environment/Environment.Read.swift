@@ -48,7 +48,6 @@ extension Environment {
 
         public func callAsFunction(_ name: Swift.String) -> Swift.String? {
             Environment.lock.withLock { _ -> Swift.String? in
-                // On Windows the name is passed as it is; elsewhere it becomes a C string, which is unsafe.
                 #if os(Windows)
                     guard let value = Kernel.Environment.get(name) else { return nil }
                 #else
