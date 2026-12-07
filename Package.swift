@@ -15,6 +15,7 @@ let package = Package(
         .library(name: "Environment", targets: ["Environment"]),
         .library(name: "Environment Test", targets: ["Environment Test"]),
         .library(name: "Environment Test Apple", targets: ["Environment Test Apple"]),
+        .library(name: "Environment Interface", targets: ["Environment Interface"]),
     ],
     traits: [
         .trait(
@@ -25,6 +26,11 @@ let package = Package(
         .trait(
             name: "TestApple",
             description: "Records reported issues into Apple's Swift Testing",
+            enabledTraits: ["Test"]
+        ),
+        .trait(
+            name: "Interface",
+            description: "Environment Interface: an interface operation a test does not expect reports an issue",
             enabledTraits: ["Test"]
         ),
     ],
@@ -39,6 +45,7 @@ let package = Package(
             branch: "main",
             traits: [.defaults, .trait(name: "Text", condition: .when(traits: ["TestApple"]))]
         ),
+        .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/source", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-9899", branch: "main", traits: ["String"]),
     ],
@@ -58,6 +65,23 @@ let package = Package(
                 .target(name: "Environment Test"),
                 .product(name: "Test", package: "test"),
                 .product(name: "Test Apple", package: "test"),
+            ]
+        ),
+        .target(
+            name: "Environment Interface",
+            dependencies: [
+                .target(name: "Environment Test"),
+                .product(name: "Interface", package: "interface"),
+                .product(name: "Test", package: "test"),
+            ]
+        ),
+        .testTarget(
+            name: "Environment Interface Tests",
+            dependencies: [
+                .target(name: "Environment Interface"),
+                .target(name: "Environment Test"),
+                .product(name: "Interface", package: "interface"),
+                .product(name: "Test", package: "test"),
             ]
         ),
         .testTarget(

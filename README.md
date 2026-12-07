@@ -1,6 +1,6 @@
 # environment
 
-Use this package when your code reads or sets process environment variables, wants a test or task to see different values without changing the real environment, or loads a dotenv file. Start from `Environment.read`, `Environment.write` and `Environment.overlay(_:perform:)`, and from `Environment.Snapshot` and `Environment.Dotenv` for values held apart from the process. Library code that reports an issue to the running test uses `Test.Issue.report()` from `Environment Test`, behind the trait `Test`; `Environment Test Apple`, behind the trait `TestApple`, delivers those issues to Swift Testing. If you want environment values as an injected dependency, use swift-environment-dependencies.
+Use this package when your code reads or sets process environment variables, wants a test or task to see different values without changing the real environment, or loads a dotenv file. Start from `Environment.read`, `Environment.write` and `Environment.overlay(_:perform:)`, and from `Environment.Snapshot` and `Environment.Dotenv` for values held apart from the process. Library code that reports an issue to the running test uses `Test.Issue.report()` from `Environment Test`, behind the trait `Test`; `Environment Test Apple`, behind the trait `TestApple`, delivers those issues to Swift Testing. `Environment Interface`, behind the trait `Interface`, gives a test value for an operation of an `@Interface` that a test does not expect: `Interface.Unimplemented.value(output:failure:operation:)`. If you want environment values as an injected dependency, use swift-environment-dependencies.
 
 ## Laws
 
@@ -16,3 +16,4 @@ Use this package when your code reads or sets process environment variables, wan
 - Variables in values are not expanded. When a key appears twice, the later value wins.
 - A parse error carries the line on which the record starts, except an invalid escape, which carries the line of the escape.
 - `Test.Issue.report()` goes to the adapter that `Test.Issue.record` holds. The first report looks the adapter up once, by its C name `swift_issue_reporting_install`; with none, the issue's description is printed. `Test.isTesting` is true when an adapter is linked or the process is a test runner.
+- `Interface.Unimplemented.value(output:failure:operation:)` reports one issue that names the operation, each time it is called. It exists only for an output with a lawful empty value: `Void`, and an `AsyncStream` or `AsyncThrowingStream`, which finishes at once. No domain value and no typed error is invented.
