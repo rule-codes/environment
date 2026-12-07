@@ -16,6 +16,7 @@ let package = Package(
         .library(name: "Environment Test", targets: ["Environment Test"]),
         .library(name: "Environment Test Apple", targets: ["Environment Test Apple"]),
         .library(name: "Environment Interface", targets: ["Environment Interface"]),
+        .library(name: "Environment Dependency", targets: ["Environment Dependency"]),
     ],
     traits: [
         .trait(
@@ -33,6 +34,10 @@ let package = Package(
             description: "Environment Interface: an interface operation a test does not expect reports an issue",
             enabledTraits: ["Test"]
         ),
+        .trait(
+            name: "Dependency",
+            description: "Environment Dependency: the key `environment` of the dependency values"
+        ),
     ],
     dependencies: [
         .package(
@@ -46,6 +51,7 @@ let package = Package(
             traits: [.defaults, .trait(name: "Text", condition: .when(traits: ["TestApple"]))]
         ),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
+        .package(url: "https://github.com/rule-codes/dependency", branch: "main"),
         .package(url: "https://github.com/rule-codes/source", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-9899", branch: "main", traits: ["String"]),
     ],
@@ -73,6 +79,21 @@ let package = Package(
                 .target(name: "Environment Test"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "Test", package: "test"),
+            ]
+        ),
+        .target(
+            name: "Environment Dependency",
+            dependencies: [
+                .target(name: "Environment"),
+                .product(name: "Dependency", package: "dependency"),
+            ]
+        ),
+        .testTarget(
+            name: "Environment Dependency Tests",
+            dependencies: [
+                .target(name: "Environment Dependency"),
+                .target(name: "Environment"),
+                .product(name: "Dependency Test Support", package: "dependency"),
             ]
         ),
         .testTarget(
