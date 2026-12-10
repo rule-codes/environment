@@ -81,3 +81,20 @@ extension `Environment Tests` {
         }
     }
 }
+
+extension `Environment Tests` {
+    @Suite
+    struct Host {
+        @Test
+        func `a test run is hosted by a test runner`() {
+            #expect(Environment.Host.current == .test)
+        }
+
+        @Test
+        func `the preview variable wins over the test runner`() {
+            Environment.overlay(["XCODE_RUNNING_FOR_PREVIEWS": "1"]) {
+                #expect(Environment.Host.current == .preview)
+            }
+        }
+    }
+}
