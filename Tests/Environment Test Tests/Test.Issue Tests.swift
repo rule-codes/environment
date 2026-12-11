@@ -1,6 +1,7 @@
 #if Test
     import Environment_Test
     import Environment_Test_Apple
+    import Synchronization
     import Test
     import Testing
 
@@ -19,6 +20,19 @@
                     }
                 }
             #endif
+
+            @Test
+            func `a captured issue reaches only the task that captures it`() async {
+                let captured = Mutex<[Swift.String]>([])
+                let capture: @Sendable (Test::Test.Issue) -> Void = { issue in
+                    captured.withLock { $0.append(issue.description) }
+                }
+                Test::Test.Issue.$capture.withValue(capture) {
+                    Test::Test.Issue(kind: .unconditional(Test::Test.Text("captured"))).report()
+                }
+                #expect(captured.withLock { $0 } == ["Unconditional failure: captured"])
+                #expect(Test::Test.Issue.capture == nil)
+            }
 
             @Test
             func `a test process knows it is one`() {

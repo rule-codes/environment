@@ -8,16 +8,22 @@
 
     @Test private func `every unimplemented fallback reports one issue naming the operation`() async {
         let reported = Mutex<[String]>([])
-        unsafe Test.Issue.record = { issue in reported.withLock { $0.append(issue.description) } }
-        Interface.Unimplemented.value(output: Void.self, failure: Never.self, operation: "save")
-        for await _ in Interface.Unimplemented.value(output: AsyncStream<Int>.self, failure: Never.self, operation: "values") {}
-        var finished = false
-        let stream = Interface.Unimplemented.value(output: AsyncThrowingStream<Int, any Swift.Error>.self, failure: Never.self, operation: "events")
-        do throws(any Swift.Error) {
-            for try await _ in stream {}
-            finished = true
-        } catch {}
-        unsafe Test.Issue.record = nil
+        let capture: @Sendable (Test::Test.Issue) -> Void = { issue in reported.withLock { $0.append(issue.description) } }
+        let finished = await Test::Test.Issue.$capture.withValue(capture) {
+            Interface.Unimplemented.value(output: Void.self, failure: Never.self, operation: "save")
+            for await _ in Interface.Unimplemented.value(output: AsyncStream<Int>.self, failure: Never.self, operation: "values") {}
+            let stream = Interface.Unimplemented.value(
+                output: AsyncThrowingStream<Int, any Swift.Error>.self,
+                failure: Never.self,
+                operation: "events"
+            )
+            do throws(any Swift.Error) {
+                for try await _ in stream {}
+                return true
+            } catch {
+                return false
+            }
+        }
         #expect(finished)
         #expect(
             reported.withLock { $0 } == [

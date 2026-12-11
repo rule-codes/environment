@@ -7,7 +7,13 @@
         // SAFETY: set once, by the adapter's install function, which `resolve` calls exactly once before any read.
         nonisolated(unsafe) public static var record: (@Sendable (Test.Issue) -> Void)?
 
+        @TaskLocal public static var capture: (@Sendable (Test.Issue) -> Void)?
+
         public func report() {
+            if let capture = Test.Issue.capture {
+                capture(self)
+                return
+            }
             _ = Test.Issue.resolve
             guard let record = unsafe Test.Issue.record else {
                 print(description)
