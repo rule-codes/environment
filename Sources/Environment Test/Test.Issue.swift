@@ -4,12 +4,9 @@
 
     extension Test.Issue {
 
-        // WHY: set once, by the adapter's install function, which `resolve` calls exactly once before any read.
-        /// What an adapter does with an issue. The adapter sets it when the process first reports.
+        // SAFETY: set once, by the adapter's install function, which `resolve` calls exactly once before any read.
         nonisolated(unsafe) public static var record: (@Sendable (Test.Issue) -> Void)?
 
-        /// Sends this issue to the running test through the adapter, or prints its description when there is none.
-        /// Code that is not a test reports here.
         public func report() {
             _ = Test.Issue.resolve
             guard let record = unsafe Test.Issue.record else {
@@ -19,10 +16,8 @@
             record(self)
         }
 
-        /// Finds an adapter linked into the process, by the C name it exports, and lets it install itself.
         internal static let resolve: Void = {
             guard unsafe record == nil else { return }
-            // WHY: WebAssembly loads no code at run time: no testing library is found by name there.
             #if !os(WASI)
                 let symbol: UnsafeRawPointer
                 do throws(Loader.Error) {

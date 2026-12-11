@@ -7,7 +7,7 @@ extension Environment {
 
 extension Environment {
 
-    public struct Task: Sendable {
+    @frozen public struct Task: Sendable {
         @usableFromInline
         internal init() {}
     }

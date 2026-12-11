@@ -3,15 +3,11 @@
     import Environment_Test
     import Test
 
-    /// Fallbacks for an operation a test does not expect to be called. Every use reports an issue.
-    /// Only output shapes with a lawful empty value have a fallback; domain values and typed errors
-    /// are never invented, so any other operation needs an explicit test implementation.
     extension Interface.Unimplemented {
         public static func value<Failure: Swift.Error>(output: Void.Type, failure: Failure.Type, operation: String) throws(Failure) {
             report(operation)
         }
 
-        // WHY: AsyncThrowingStream is constructible only with Failure == any Error
         public static func value<Element>(
             output: AsyncThrowingStream<Element, any Swift.Error>.Type,
             failure: Never.Type,

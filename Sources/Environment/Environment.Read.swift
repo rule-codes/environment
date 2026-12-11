@@ -9,7 +9,7 @@ internal import Synchronization
 
 extension Environment {
 
-    public struct Read: Sendable {
+    @frozen public struct Read: Sendable {
         @usableFromInline
         internal init() {}
     }

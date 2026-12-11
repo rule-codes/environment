@@ -1,6 +1,6 @@
 extension Environment {
 
-    public struct Snapshot: Sendable, Hashable {
+    @frozen public struct Snapshot: Sendable, Hashable {
 
         public var values: [Swift.String: Swift.String]
     }

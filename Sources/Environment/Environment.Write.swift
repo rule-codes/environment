@@ -5,7 +5,7 @@
 
     extension Environment {
 
-        public struct Write: Sendable {
+        @frozen public struct Write: Sendable {
             @usableFromInline
             internal init() {}
         }

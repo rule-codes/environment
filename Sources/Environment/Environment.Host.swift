@@ -1,6 +1,6 @@
 extension Environment {
 
-    public enum Host: Sendable, Equatable {
+    @frozen public enum Host: Sendable, Equatable {
         case live
         case test
         case preview

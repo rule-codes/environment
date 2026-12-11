@@ -1,6 +1,6 @@
 extension Environment.Snapshot {
 
-    public struct Merge: Sendable {
+    @frozen public struct Merge: Sendable {
         @usableFromInline
         internal var snapshot: Environment.Snapshot
 

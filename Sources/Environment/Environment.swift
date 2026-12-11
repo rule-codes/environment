@@ -1,6 +1,6 @@
 internal import Synchronization
 
-public enum Environment {}
+@frozen public enum Environment {}
 
 extension Environment {
 

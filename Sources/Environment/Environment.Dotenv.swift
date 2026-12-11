@@ -1,6 +1,6 @@
 extension Environment {
 
-    public struct Dotenv: Sendable, Hashable {
+    @frozen public struct Dotenv: Sendable, Hashable {
 
         public var values: [Swift.String: Swift.String]
 
