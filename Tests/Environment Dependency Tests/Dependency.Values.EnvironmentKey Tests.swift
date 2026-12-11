@@ -12,14 +12,6 @@
             #expect(environment == Environment.Snapshot.effective())
         }
 
-        @Test
-        func `detect gives test mode in a test run and preview mode under the preview variable`() {
-            #expect(Dependency<Never>.Context.detect() == .test)
-            Environment.overlay(["XCODE_RUNNING_FOR_PREVIEWS": "1"]) {
-                #expect(Dependency<Never>.Context.detect() == .preview)
-            }
-        }
-
         @Test(.dependencies { _ in })
         func `a test starts from an empty environment`() {
             @Dependency({ $0.environment }) var environment

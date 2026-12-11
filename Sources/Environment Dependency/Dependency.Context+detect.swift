@@ -5,11 +5,7 @@
     extension __DependencyContext {
 
         public static func detect() -> Mode {
-            switch Environment.Host.current {
-            case .live: .live
-            case .test: .test
-            case .preview: .preview
-            }
+            Mode { Environment.task.read($0) }
         }
     }
 #endif
