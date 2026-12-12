@@ -33,8 +33,8 @@
         }
 
         @Test
-        func `Environment.Dotenv.init(parsing:) builds its bytes and a dictionary`() {
-            Self.record("Environment.Dotenv.init(parsing:)", expected: 1) {
+        func `Environment.Dotenv.init(parsing:) builds its bytes, its entries and a dictionary`() {
+            Self.record("Environment.Dotenv.init(parsing:)", expected: 11) {
                 Benchmark.consume(try? Environment.Dotenv(parsing: "NAME=value\nQUOTED=\"a quoted value of some length\"\n"))
             }
         }

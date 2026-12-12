@@ -101,7 +101,7 @@ extension Environment {
                 _ codeUnits: Swift.Span<String::String.Char>
             ) -> Swift.String {
                 codeUnits.withUnsafeBufferPointer { buffer in
-                    unsafe Swift.String.lossy(platformNative: Array(buffer))
+                    unsafe Swift.String(decoding: buffer, as: UTF8.self)
                 }
             }
         #endif
