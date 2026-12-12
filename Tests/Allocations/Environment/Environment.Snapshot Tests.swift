@@ -4,8 +4,6 @@
     import Testing
 
     extension Allocations {
-        /// Reading the environment makes a string of each name and value longer than a small string holds, and grows a
-        /// dictionary to hold them all: the count follows the environment of the process.
         static var environment: UInt {
             let values = Environment.Snapshot.current().values
             var strings: UInt = 0
@@ -24,16 +22,19 @@
 
         @Test
         func `Environment.Snapshot.current() copies the environment`() {
+            // CEILING: reading the environment makes a string of each name and value longer than a small string holds, and grows one dictionary.
             Self.record("Environment.Snapshot.current()", expected: Self.environment) { Benchmark.consume(Environment.Snapshot.current()) }
         }
 
         @Test
         func `Environment.Snapshot.effective() copies the environment`() {
+            // CEILING: reading the environment makes a string of each name and value longer than a small string holds, and grows one dictionary.
             Self.record("Environment.Snapshot.effective()", expected: Self.environment) { Benchmark.consume(Environment.Snapshot.effective()) }
         }
 
         @Test
         func `Environment.Dotenv.init(parsing:) builds its bytes, its entries and a dictionary`() {
+            // CEILING: the parser copies the text into bytes, builds each entry's name and value, and a dictionary of them.
             Self.record("Environment.Dotenv.init(parsing:)", expected: 11) {
                 Benchmark.consume(try? Environment.Dotenv(parsing: "NAME=value\nQUOTED=\"a quoted value of some length\"\n"))
             }
