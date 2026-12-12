@@ -78,7 +78,11 @@ extension Environment {
 
         public func isSet(_ name: Swift.String) -> Bool {
             Environment.lock.withLock { _ -> Bool in
-                unsafe (Kernel.Environment.get(name) != nil)
+                #if os(Windows)
+                    Kernel.Environment.get(name) != nil
+                #else
+                    unsafe (Kernel.Environment.get(name) != nil)
+                #endif
             }
         }
     }
