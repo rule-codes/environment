@@ -36,7 +36,10 @@
         func `Environment.Dotenv.init(parsing:) builds its bytes, its entries and a dictionary`() {
             // CEILING: the parser copies the text into bytes, builds each entry's name and value, and a dictionary of them.
             Self.record("Environment.Dotenv.init(parsing:)", expected: 11) {
-                Benchmark.consume(try? Environment.Dotenv(parsing: "NAME=value\nQUOTED=\"a quoted value of some length\"\n"))
+                do {
+                    Benchmark.consume(try Environment.Dotenv(parsing: "NAME=value\nQUOTED=\"a quoted value of some length\"\n"))
+                } catch {
+                }
             }
         }
     }

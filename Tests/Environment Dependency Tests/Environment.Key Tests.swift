@@ -5,7 +5,7 @@
     import Testing
 
     @Suite
-    struct `Dependency.Values.EnvironmentKey Tests` {
+    struct `Environment.Key Tests` {
         @Test
         func `the live environment is the process's effective environment`() {
             @Dependency({ $0.environment }) var environment

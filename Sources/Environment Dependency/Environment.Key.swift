@@ -2,12 +2,11 @@
     public import Dependency
     public import Environment
 
-    extension Dependency.Values {
-        @frozen public enum EnvironmentKey: Dependency.Key {
-        }
+    extension Environment {
+        @frozen public enum Key {}
     }
 
-    extension Dependency.Values.EnvironmentKey {
+    extension Environment.Key: Dependency.Key {
         public typealias Value = Environment.Snapshot
 
         #if os(WASI)
@@ -21,8 +20,8 @@
 
     extension Dependency.Values {
         public var environment: Environment.Snapshot {
-            get { self[EnvironmentKey.self] }
-            set { self[EnvironmentKey.self] = newValue }
+            get { self[Environment.Key.self] }
+            set { self[Environment.Key.self] = newValue }
         }
     }
 #endif
