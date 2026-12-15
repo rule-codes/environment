@@ -21,15 +21,23 @@
         public func callAsFunction(
             _ name: Swift.String,
             to value: Swift.String
-        ) throws(POSIX.Kernel.Environment.Error) {
-            try Environment.lock.withLock { _ throws(POSIX.Kernel.Environment.Error) in
-                unsafe try POSIX.Kernel.Environment.set(name, to: value, existing: true ? .replaced : .kept)
+        ) throws(Kernel.Environment.Error) {
+            try Environment.lock.withLock { _ throws(Kernel.Environment.Error) in
+                #if os(Windows)
+                    try Kernel.Environment.set(name, to: value, existing: .replaced)
+                #else
+                    unsafe try Kernel.Environment.set(name, to: value, existing: .replaced)
+                #endif
             }
         }
 
-        public func unset(_ name: Swift.String) throws(POSIX.Kernel.Environment.Error) {
-            try Environment.lock.withLock { _ throws(POSIX.Kernel.Environment.Error) in
-                unsafe try POSIX.Kernel.Environment.unset(name)
+        public func unset(_ name: Swift.String) throws(Kernel.Environment.Error) {
+            try Environment.lock.withLock { _ throws(Kernel.Environment.Error) in
+                #if os(Windows)
+                    try Kernel.Environment.unset(name)
+                #else
+                    unsafe try Kernel.Environment.unset(name)
+                #endif
             }
         }
     }

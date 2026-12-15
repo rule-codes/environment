@@ -24,7 +24,7 @@ extension `Environment Tests` {
             let testName = "__TEST_ENV_VAR__"
             let testValue = "test_value_123"
 
-            do throws(POSIX.Kernel.Environment.Error) {
+            do throws(Kernel.Environment.Error) {
                 try Environment.write.unset(testName)
             } catch {}
 
@@ -65,7 +65,7 @@ extension `Environment Tests` {
         func `TaskLocal overlay`() async throws {
             let testName = "__TEST_OVERLAY_VAR__"
 
-            do throws(POSIX.Kernel.Environment.Error) {
+            do throws(Kernel.Environment.Error) {
                 try Environment.write.unset(testName)
             } catch {}
             #expect(Environment.read(testName) == nil)
