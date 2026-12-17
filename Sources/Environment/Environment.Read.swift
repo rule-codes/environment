@@ -49,9 +49,9 @@ extension Environment {
         public func callAsFunction(_ name: Swift.String) -> Swift.String? {
             Environment.lock.withLock { _ -> Swift.String? in
                 #if os(Windows)
-                    guard let value = Windows.Kernel.Environment.get(name) else { return nil }
+                    guard let value = Kernel.Environment.get(name) else { return nil }
                 #else
-                    guard let value = unsafe POSIX.Kernel.Environment.get(name) else { return nil }
+                    guard let value = unsafe Kernel.Environment.get(name) else { return nil }
                 #endif
                 return Swift.String(value.view)
             }
@@ -61,11 +61,11 @@ extension Environment {
             Environment.lock.withLock { _ in
                 var result: [Swift.String: Swift.String] = [:]
                 #if os(Windows)
-                    guard var entries = Windows.Kernel.Environment.entries() else {
+                    guard var entries = Kernel.Environment.entries() else {
                         return result
                     }
                 #else
-                    var entries = POSIX.Kernel.Environment.entries()
+                    var entries = Kernel.Environment.entries()
                 #endif
                 while let entry = entries.next() {
                     let name = Self.lossyDecoded(entry.name)
@@ -79,9 +79,9 @@ extension Environment {
         public func isSet(_ name: Swift.String) -> Bool {
             Environment.lock.withLock { _ -> Bool in
                 #if os(Windows)
-                    Windows.Kernel.Environment.get(name) != nil
+                    Kernel.Environment.get(name) != nil
                 #else
-                    unsafe (POSIX.Kernel.Environment.get(name) != nil)
+                    unsafe (Kernel.Environment.get(name) != nil)
                 #endif
             }
         }
