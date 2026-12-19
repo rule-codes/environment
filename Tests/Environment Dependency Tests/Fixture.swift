@@ -23,9 +23,9 @@
         }
 
         static func remove(_ url: URL) {
-            // swift-linter:disable:next try optional
-            // REASON: cleanup of a temporary file; a failed delete leaves only residue and must not fail the test.
-            try? FileManager.default.removeItem(at: url)
+            do {
+                try FileManager.default.removeItem(at: url)
+            } catch {}
         }
     }
 #endif

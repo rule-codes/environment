@@ -4,8 +4,7 @@ internal import Synchronization
 
 extension Environment {
 
-    // swift-linter:disable:next lock without reason
-    // REASON: the lock serialises getenv and setenv; the state is the process's environment, outside Swift, so no value can own it, and every caller is synchronous.
+    // SAFETY: the lock serialises getenv and setenv; the state is the process's environment, outside Swift, so no value can own it, and every caller is synchronous.
     internal static let lock = Mutex<Void>(())
 }
 
