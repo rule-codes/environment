@@ -69,23 +69,24 @@ let package = Package(
             name: "Environment Test Apple",
             dependencies: [
                 .target(name: "Environment Test"),
-                .product(name: "Test", package: "test"),
-                .product(name: "Test Apple", package: "test"),
+                .product(name: "Test", package: "test", condition: .when(traits: ["TestApple"])),
+                .product(name: "Test Apple", package: "test", condition: .when(traits: ["TestApple"])),
             ]
         ),
         .target(
             name: "Environment Interface",
             dependencies: [
                 .target(name: "Environment Test"),
-                .product(name: "Interface", package: "interface"),
-                .product(name: "Test", package: "test"),
+                .product(name: "Interface", package: "interface", condition: .when(traits: ["Interface"])),
+                .product(name: "Source", package: "source", condition: .when(traits: ["Interface"])),
+                .product(name: "Test", package: "test", condition: .when(traits: ["Interface"])),
             ]
         ),
         .target(
             name: "Environment Dependency",
             dependencies: [
                 .target(name: "Environment"),
-                .product(name: "Dependency", package: "dependency"),
+                .product(name: "Dependency", package: "dependency", condition: .when(traits: ["Dependency"])),
             ]
         ),
         .testTarget(
