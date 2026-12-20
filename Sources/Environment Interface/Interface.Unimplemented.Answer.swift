@@ -76,6 +76,10 @@
             if let thrown = error as? Failure {
                 throw thrown
             }
+            Self.cannotAnswer(error)
+        }
+
+        private static func cannotAnswer(_ error: Interface.Unimplemented.Error) -> Never {
             fatalError("\(error): its output has no empty value and its failure cannot carry the error")
         }
 
