@@ -61,7 +61,7 @@ extension `Environment Tests` {
             #expect(snapshot.bool("TEXT") == nil)
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `TaskLocal overlay`() async throws {
             let testName = "__TEST_OVERLAY_VAR__"
 

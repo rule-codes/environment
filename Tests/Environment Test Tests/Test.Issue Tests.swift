@@ -21,7 +21,7 @@
                 }
             #endif
 
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `a captured issue reaches only the task that captures it`() async {
                 let captured = Mutex<[Swift.String]>([])
                 let capture: @Sendable (Test::Test.Issue) -> Void = { issue in
