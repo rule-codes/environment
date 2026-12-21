@@ -23,6 +23,7 @@
 
             @Test(.timeLimit(.minutes(1)))
             func `a captured issue reaches only the task that captures it`() async {
+                // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
                 let captured = Mutex<[Swift.String]>([])
                 let capture: @Sendable (Test::Test.Issue) -> Void = { issue in
                     captured.withLock { $0.append(issue.description) }

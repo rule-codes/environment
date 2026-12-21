@@ -7,6 +7,7 @@
     import Testing
 
     @Test(.timeLimit(.minutes(1))) private func `every unimplemented fallback reports one issue naming the operation`() async {
+        // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
         let reported = Mutex<[String]>([])
         let capture: @Sendable (Test::Test.Issue) -> Void = { issue in reported.withLock { $0.append(issue.description) } }
         let finished = await Test::Test.Issue.$capture.withValue(capture) {
