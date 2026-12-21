@@ -86,6 +86,7 @@ let package = Package(
             name: "Environment Dependency",
             dependencies: [
                 .target(name: "Environment"),
+                .target(name: "Environment Test", condition: .when(traits: ["Dependency"])),
                 .product(name: "Dependency", package: "dependency", condition: .when(traits: ["Dependency"])),
             ]
         ),
@@ -134,7 +135,8 @@ let package = Package(
         .testTarget(
             name: "Environment Tests",
             dependencies: [
-                .target(name: "Environment")
+                .target(name: "Environment"),
+                .product(name: "Kernel", package: "kernel"),
             ]
         ),
     ],

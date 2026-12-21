@@ -112,3 +112,15 @@ extension Environment {
     }
 
 #endif
+
+extension Environment.Read {
+
+    public func callAsFunction(_ name: Environment.Name) -> Swift.String? {
+        self(name.description)
+    }
+
+    public func nonempty(_ name: Environment.Name) -> Swift.String? {
+        guard let value = self(name), !value.isEmpty else { return nil }
+        return value
+    }
+}

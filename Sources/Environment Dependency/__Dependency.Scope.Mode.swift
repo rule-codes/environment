@@ -1,6 +1,7 @@
 #if Dependency
     public import Dependency
     internal import Environment
+    internal import Environment_Test
 
     extension __Dependency.Scope.Mode {
 

@@ -106,3 +106,15 @@ extension Environment {
         return try result.get()
     }
 }
+
+extension Environment.Task {
+
+    public func read(_ name: Environment.Name) -> Swift.String? {
+        read(name.description)
+    }
+
+    public func nonempty(_ name: Environment.Name) -> Swift.String? {
+        guard let value = read(name), !value.isEmpty else { return nil }
+        return value
+    }
+}
