@@ -9,7 +9,7 @@ internal import Synchronization
 
 extension Environment {
 
-    @frozen public struct Read: Sendable {
+    @frozen public struct Read {
         @usableFromInline
         internal init() {}
     }
@@ -124,3 +124,6 @@ extension Environment.Read {
         return value
     }
 }
+
+extension Environment.Read: Swift.Equatable {}
+extension Environment.Read: Swift.Hashable {}

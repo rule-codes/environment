@@ -5,7 +5,7 @@
 
     extension Environment {
 
-        @frozen public struct Write: Sendable {
+        @frozen public struct Write {
             @usableFromInline
             internal init() {}
         }
@@ -42,4 +42,11 @@
         }
     }
 
+#endif
+
+#if (!os(WASI))
+    extension Environment.Write: Swift.Equatable {}
+#endif
+#if (!os(WASI))
+    extension Environment.Write: Swift.Hashable {}
 #endif

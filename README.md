@@ -49,7 +49,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Environment.Name.Error` (enum)
 - `Environment.Read` (struct)
 - `Environment.Snapshot` (struct)
-- `Environment.Snapshot.Merge` (struct)
 - `Environment.Task` (struct)
 - `Environment.Write` (struct)
 

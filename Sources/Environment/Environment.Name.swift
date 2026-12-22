@@ -1,6 +1,6 @@
 extension Environment {
 
-    @frozen public struct Name: Sendable, Equatable, Hashable, Comparable, RawRepresentable {
+    @frozen public struct Name: Equatable, Hashable, Comparable, RawRepresentable {
         public let rawValue: Swift.String
 
         public init(_ text: some StringProtocol) throws(Error) {

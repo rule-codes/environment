@@ -22,6 +22,14 @@ extension Environment {
 
 extension Environment {
 
+    package static var runsTests: Bool {
+        let read: (Swift.String) -> Swift.String? = { Environment.read($0) }
+        return !previewing(read) && testing(read)
+    }
+}
+
+extension Environment {
+
     private static var variables: [Swift.String] {
         [
             "XCTestBundlePath",
@@ -34,7 +42,8 @@ extension Environment {
 
     private static func names(runner argument: Swift.String) -> Bool {
         if argument == "--testing-library" { return true }
-        let name = argument.lastIndex(of: "/").map { argument[argument.index(after: $0)...] } ?? argument[...]
+        let start = argument.lastIndex(of: "/").map { argument.index(after: $0) } ?? argument.startIndex
+        let name = argument[start...]
         return name == "swiftpm-testing-helper"
             || name.hasSuffix("-test-runner")
             || name == "xctest"

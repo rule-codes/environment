@@ -7,7 +7,7 @@ extension Environment {
 
 extension Environment {
 
-    @frozen public struct Task: Sendable {
+    @frozen public struct Task {
         @usableFromInline
         internal init() {}
     }
@@ -118,3 +118,6 @@ extension Environment.Task {
         return value
     }
 }
+
+extension Environment.Task: Swift.Equatable {}
+extension Environment.Task: Swift.Hashable {}
