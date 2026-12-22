@@ -1,5 +1,6 @@
 #if Interface
     public import Interface
+    public import Path
     public import Source
     import Environment_Test
     import Test
@@ -10,7 +11,7 @@
 
             public init(
                 fileID: Swift::String = #fileID,
-                filePath: Swift::String = #filePath,
+                filePath: Path = #filePath,
                 line: Int = #line,
                 column: Int = #column
             ) {
