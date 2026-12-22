@@ -57,7 +57,7 @@ extension `Environment Tests` {
             #expect(snapshot.string("TEXT") == "value")
             #expect(snapshot.bool("TRUE") == true)
             #expect(snapshot.bool("FALSE") == false)
-            #expect(snapshot.url("URL") == "https://example.com")
+            #expect(snapshot.string("URL") == "https://example.com")
             #expect(snapshot.bool("TEXT") == nil)
         }
 

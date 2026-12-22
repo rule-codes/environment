@@ -24,13 +24,7 @@ extension Environment.Snapshot.Merge {
         _ modifications: [Swift.String: Swift.String?]
     ) -> Environment.Snapshot {
         var result = snapshot
-        for (key, value) in modifications {
-            if let value {
-                result.values[key] = value
-            } else {
-                result.values.removeValue(forKey: key)
-            }
-        }
+        result.merge(modifications)
         return result
     }
 }

@@ -46,10 +46,6 @@ extension Environment.Snapshot {
         default: return nil
         }
     }
-
-    public func url(_ key: Swift.String) -> Swift.String? {
-        self[key]
-    }
 }
 
 #if !os(WASI)
