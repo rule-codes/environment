@@ -50,10 +50,12 @@ extension Environment {
             Environment.lock.withLock { _ -> Swift.String? in
                 #if os(Windows)
                     guard let value = Kernel.Environment.get(name) else { return nil }
+                    return Swift.String(value.view)
                 #else
-                    guard let value = unsafe Kernel.Environment.get(name) else { return nil }
+                    name.withCString(encodedAs: UTF8.self) { pointer -> Swift.String? in
+                        unsafe Kernel.Environment.get(pointer, string: { view in Swift.String(view) })
+                    }
                 #endif
-                return Swift.String(value.view)
             }
         }
 
@@ -81,7 +83,9 @@ extension Environment {
                 #if os(Windows)
                     Kernel.Environment.get(name) != nil
                 #else
-                    unsafe (Kernel.Environment.get(name) != nil)
+                    name.withCString(encodedAs: UTF8.self) { pointer in
+                        unsafe Kernel.Environment.get(pointer, string: { _ in true }) ?? false
+                    }
                 #endif
             }
         }
