@@ -113,7 +113,6 @@ let package = Package(
                 .target(name: "Environment Test"),
                 .target(name: "Environment Test Apple"),
                 .product(name: "Test", package: "test"),
-                .product(name: "Source", package: "source"),
             ]
         ),
         .target(
