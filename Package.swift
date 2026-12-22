@@ -95,7 +95,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Environment Dependency"),
                 .target(name: "Environment"),
-                .product(name: "Dependency Test Support", package: "dependency"),
+                .product(name: "Dependency Test Support", package: "dependency", condition: .when(traits: ["Dependency"])),
             ]
         ),
         .testTarget(
@@ -103,7 +103,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Environment Interface"),
                 .target(name: "Environment Test"),
-                .product(name: "Interface", package: "interface"),
+                .product(name: "Interface", package: "interface", condition: .when(traits: ["Interface"])),
                 .product(name: "Test", package: "test"),
             ]
         ),
