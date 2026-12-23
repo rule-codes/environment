@@ -20,13 +20,14 @@
 
         public func callAsFunction(
             _ name: Swift.String,
-            to value: Swift.String
+            to value: Swift.String,
+            existing: Kernel.Environment.Existing = .replaced
         ) throws(Kernel.Environment.Error) {
             try Environment.lock.withLock { _ throws(Kernel.Environment.Error) in
                 #if os(Windows)
-                    try Kernel.Environment.set(name, to: value, existing: .replaced)
+                    try Kernel.Environment.set(name, to: value, existing: existing)
                 #else
-                    unsafe try Kernel.Environment.set(name, to: value, existing: .replaced)
+                    unsafe try Kernel.Environment.set(name, to: value, existing: existing)
                 #endif
             }
         }
