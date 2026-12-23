@@ -59,4 +59,4 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### Environment_Interface
 
-- `Interface.Unimplemented.Answer` (struct)
+- `Interface.Unimplemented.Answer.unimplemented`, which reports a test issue for each operation

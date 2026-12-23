@@ -52,7 +52,6 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/dependency", branch: "main"),
-        .package(url: "https://github.com/rule-codes/path", branch: "main"),
         .package(url: "https://github.com/rule-codes/source", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-9899", branch: "main", traits: ["String"]),
     ],
@@ -79,8 +78,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Environment Test"),
                 .product(name: "Interface", package: "interface", condition: .when(traits: ["Interface"])),
-                .product(name: "Path", package: "path", condition: .when(traits: ["Interface"])),
-                .product(name: "Source", package: "source", condition: .when(traits: ["Interface"])),
                 .product(name: "Test", package: "test", condition: .when(traits: ["Interface"])),
             ]
         ),
