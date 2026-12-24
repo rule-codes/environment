@@ -27,7 +27,16 @@
                 #if os(Windows)
                     try Kernel.Environment.set(name, to: value, existing: existing)
                 #else
-                    unsafe try Kernel.Environment.set(name, to: value, existing: existing)
+                    let result: Result<Void, Kernel.Environment.Error> = name.withCString(encodedAs: UTF8.self) { name in
+                        value.withCString(encodedAs: UTF8.self) { value in
+                            do throws(Kernel.Environment.Error) {
+                                return .success(unsafe try Kernel.Environment.set(name, to: value, existing: existing))
+                            } catch {
+                                return .failure(error)
+                            }
+                        }
+                    }
+                    try result.get()
                 #endif
             }
         }
@@ -37,7 +46,14 @@
                 #if os(Windows)
                     try Kernel.Environment.unset(name)
                 #else
-                    unsafe try Kernel.Environment.unset(name)
+                    let result: Result<Void, Kernel.Environment.Error> = name.withCString(encodedAs: UTF8.self) { name in
+                        do throws(Kernel.Environment.Error) {
+                            return .success(unsafe try Kernel.Environment.unset(name))
+                        } catch {
+                            return .failure(error)
+                        }
+                    }
+                    try result.get()
                 #endif
             }
         }

@@ -33,6 +33,24 @@
         }
 
         @Test
+        func `Environment.Read.all() copies the environment`() {
+            // CEILING: reading the environment makes a string of each name and value longer than a small string holds, and grows one dictionary.
+            Self.record("Environment.Read.all()", expected: Self.environment) { Benchmark.consume(Environment.read.all()) }
+        }
+
+        @Test
+        func `Environment.Task.all() copies the environment`() {
+            // CEILING: reading the environment makes a string of each name and value longer than a small string holds, and grows one dictionary.
+            Self.record("Environment.Task.all()", expected: Self.environment) { Benchmark.consume(Environment.task.all()) }
+        }
+
+        @Test
+        func `Environment.Task.effective() copies the environment`() {
+            // CEILING: reading the environment makes a string of each name and value longer than a small string holds, and grows one dictionary.
+            Self.record("Environment.Task.effective()", expected: Self.environment) { Benchmark.consume(Environment.task.effective()) }
+        }
+
+        @Test
         func `Environment.Dotenv.init(parsing:) builds its bytes, its entries and a dictionary`() {
             // CEILING: the parser copies the text into bytes, builds each entry's name and value, and a dictionary of them.
             Self.record("Environment.Dotenv.init(parsing:)", expected: 11) {
