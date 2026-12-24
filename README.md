@@ -10,10 +10,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/environment", branch: "main")`
 - `.product(name: "Environment", package: "environment")`
-- `.product(name: "Environment Test", package: "environment")`
+- `.product(name: "Environment Test", package: "environment")`, which needs `traits: ["Test"]` on the `.package` line
 - `.product(name: "Environment Test Apple", package: "environment")`
-- `.product(name: "Environment Interface", package: "environment")`
-- `.product(name: "Environment Dependency", package: "environment")`
+- `.product(name: "Environment Interface", package: "environment")`, which needs `traits: ["Interface"]` on the `.package` line
+- `.product(name: "Environment Dependency", package: "environment")`, which needs `traits: ["Dependency"]` on the `.package` line
 
 ## Products
 
@@ -56,7 +56,3 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `Environment.Key` (enum)
 - `Environment.Key.Value` (typealias)
-
-### Environment_Interface
-
-- `Interface.Unimplemented.Answer.unimplemented`, which reports a test issue for each operation
