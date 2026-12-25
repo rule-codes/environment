@@ -18,6 +18,15 @@ extension `Environment.Read Tests` {
         }
 
         @Test
+        func `a variable is set from its write until its unset`() throws {
+            let name = "__TEST_ENV_READ_IS_SET__"
+            try Environment.write(name, to: "value")
+            #expect(Environment.read.isSet(name))
+            try Environment.write.unset(name)
+            #expect(!Environment.read.isSet(name))
+        }
+
+        @Test
         func `nonempty gives a value that is set and not empty`() throws {
             let name = try Environment.Name("__TEST_ENV_READ_NONEMPTY_SET__")
             try Environment.write(name.rawValue, to: "value")

@@ -98,7 +98,7 @@ extension Environment {
             fileprivate static func lossyDecoded(
                 _ codeUnits: borrowing String::String.Borrowed
             ) -> Swift.String {
-                unsafe codeUnits.span.withUnsafeBufferPointer { buffer in
+                codeUnits.span.withUnsafeBufferPointer { buffer in
                     unsafe Swift.String.lossy(platformNative: Array(buffer))
                 }
             }
