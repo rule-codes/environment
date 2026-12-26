@@ -17,7 +17,7 @@ jobs:
         run: |
           git config --global core.longpaths true
           git clone --depth 1 --branch job-9396 https://github.com/rule-codes/kernel C:/k
-          swift package edit kernel --path C:/k
+          swift package --scratch-path C:/b edit kernel --path C:/k
           swift test --build-system native --enable-all-traits --scratch-path C:/b
       - if: always()
         shell: bash
