@@ -3,7 +3,7 @@
     public import Environment
 
     extension Environment {
-        @frozen public enum Key {}
+        public enum Key {}
     }
 
     extension Environment.Key: Dependency.Key {
