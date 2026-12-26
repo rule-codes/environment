@@ -53,6 +53,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/dependency", branch: "main"),
         .package(url: "https://github.com/rule-codes/source", branch: "main"),
+        .package(url: "https://github.com/rule-codes/string", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-9899", branch: "main", traits: ["String"]),
     ],
     targets: [
@@ -129,6 +130,7 @@ let package = Package(
                     package: "iso-9899",
                     condition: .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux, .windows])
                 ),
+                .product(name: "String", package: "string", condition: .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux, .windows])),
                 .product(name: "ISO 9899", package: "iso-9899", condition: .when(platforms: [.wasi])),
             ]
         ),

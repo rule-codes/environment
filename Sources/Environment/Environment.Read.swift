@@ -5,6 +5,7 @@ internal import Synchronization
 #else
     internal import Kernel
     internal import ISO_9899_String
+    internal import String
 #endif
 
 extension Environment {
