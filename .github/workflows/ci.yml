@@ -19,3 +19,14 @@ jobs:
           git clone --depth 1 --branch job-9396 https://github.com/rule-codes/kernel C:/k
           swift package edit kernel --path C:/k
           swift test --build-system native --enable-all-traits --scratch-path C:/b
+      - if: always()
+        shell: bash
+        run: |
+          set +e
+          cd /c/b
+          echo "== objects"; find . -path '*Environment Test Apple*' -name '*.o*' -o -path '*Environment_Test_Apple*' -name '*.o*'
+          echo "== binaries"; find . -name '*.xctest' -o -name '*.exe' | grep -i -E 'environment|PackageTests'
+          echo "== link list"; grep -rih 'Apple' --include=Objects.LinkFileList . | head
+          for f in $(find . -name '*.xctest' -type f); do echo "== exports $f"; llvm-readobj --coff-exports "$f" | grep -c Name:; llvm-readobj --coff-exports "$f" | grep -i issue_reporting; llvm-nm "$f" 2>/dev/null | grep -i issue_reporting; done
+          for f in $(find . -iname '*Shims*.c.o*'); do case "$f" in *Environment*) echo "== drectve $f"; llvm-readobj --coff-directives "$f";; esac; done
+          for f in $(find . -path '*Environment*Test*Apple*' -name '*.o*' ! -name '*.c.o*'); do echo "== symbols $f"; llvm-nm "$f" | grep -i issue_reporting; done
