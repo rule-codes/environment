@@ -106,7 +106,7 @@ let package = Package(
                 .target(name: "Environment Interface"),
                 .target(name: "Environment Test"),
                 .product(name: "Interface", package: "interface", condition: .when(traits: ["Interface"])),
-                .product(name: "Test", package: "test"),
+                .product(name: "Test", package: "test", condition: .when(traits: ["Interface"])),
             ]
         ),
         .testTarget(
