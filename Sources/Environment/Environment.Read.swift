@@ -53,8 +53,8 @@ extension Environment {
                     guard let value = Kernel.Environment.get(name) else { return nil }
                     return Swift.String(value.view)
                 #else
-                    name.withCString(encodedAs: UTF8.self) { pointer -> Swift.String? in
-                        unsafe Kernel.Environment.get(pointer, string: { view in Swift.String(view) })
+                    name.withISO9899View { name in
+                        unsafe Kernel.Environment.get(name.pointer, bytes: { Self.lossyDecoded($0) })
                     }
                 #endif
             }
@@ -84,8 +84,8 @@ extension Environment {
                 #if os(Windows)
                     Kernel.Environment.get(name) != nil
                 #else
-                    name.withCString(encodedAs: UTF8.self) { pointer in
-                        unsafe Kernel.Environment.get(pointer, string: { _ in true }) ?? false
+                    name.withISO9899View { name in
+                        unsafe Kernel.Environment.get(name.pointer, bytes: { _ in true }) ?? false
                     }
                 #endif
             }

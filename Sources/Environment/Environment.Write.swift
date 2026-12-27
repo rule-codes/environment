@@ -3,6 +3,11 @@
     public import Kernel
     internal import Synchronization
 
+    #if !os(Windows)
+        internal import ISO_9899_String
+        internal import String
+    #endif
+
     extension Environment {
 
         @frozen public struct Write {
@@ -27,16 +32,11 @@
                 #if os(Windows)
                     try Kernel.Environment.set(name, to: value, existing: existing)
                 #else
-                    let result: Result<Void, Kernel.Environment.Error> = name.withCString(encodedAs: UTF8.self) { name in
-                        value.withCString(encodedAs: UTF8.self) { value in
-                            do throws(Kernel.Environment.Error) {
-                                return .success(unsafe try Kernel.Environment.set(name, to: value, existing: existing))
-                            } catch {
-                                return .failure(error)
-                            }
+                    try name.withISO9899View { name throws(Kernel.Environment.Error) in
+                        try value.withISO9899View { value throws(Kernel.Environment.Error) in
+                            try unsafe Kernel.Environment.set(name.pointer, to: value.pointer, existing: existing)
                         }
                     }
-                    try result.get()
                 #endif
             }
         }
@@ -46,14 +46,9 @@
                 #if os(Windows)
                     try Kernel.Environment.unset(name)
                 #else
-                    let result: Result<Void, Kernel.Environment.Error> = name.withCString(encodedAs: UTF8.self) { name in
-                        do throws(Kernel.Environment.Error) {
-                            return .success(unsafe try Kernel.Environment.unset(name))
-                        } catch {
-                            return .failure(error)
-                        }
+                    try name.withISO9899View { name throws(Kernel.Environment.Error) in
+                        try unsafe Kernel.Environment.unset(name.pointer)
                     }
-                    try result.get()
                 #endif
             }
         }

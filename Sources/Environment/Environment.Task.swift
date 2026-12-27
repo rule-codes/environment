@@ -85,7 +85,10 @@ extension Environment {
                 }
             }
         )
-        return try result.get()
+        switch result {
+        case .success(let value): return value
+        case .failure(let error): throw error
+        }
     }
 
     public static func overlay<R, E: Swift.Error>(
@@ -103,7 +106,10 @@ extension Environment {
                 }
             }
         )
-        return try result.get()
+        switch result {
+        case .success(let value): return value
+        case .failure(let error): throw error
+        }
     }
 }
 

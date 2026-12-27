@@ -36,7 +36,7 @@
             }
 
             #if os(macOS) || os(Linux) || os(Windows)
-                @Test
+                @Test(.timeLimit(.minutes(1)))
                 func `an issue no recorder takes is printed`() async throws {
                     let result = await #expect(processExitsWith: .success, observing: [\.standardOutputContent]) {
                         _ = Test::Test.isTesting
@@ -48,7 +48,7 @@
                 }
 
                 #if TestApple
-                    @Test
+                    @Test(.timeLimit(.minutes(1)))
                     func `an issue outside a running test is printed`() async throws {
                         let result = await #expect(processExitsWith: .success, observing: [\.standardOutputContent]) {
                             await Task.detached {

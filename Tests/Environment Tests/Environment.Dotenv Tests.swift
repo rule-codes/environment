@@ -215,43 +215,47 @@ extension `Environment.Dotenv Tests` {
             #expect(snapshot["FOO"] == "bar")
         }
 
-        @Test(arguments: [
-            ("", [:]),
-            ("# only a comment", [:]),
-            (" \t", [:]),
-            ("FOO=bar", ["FOO": "bar"]),
-            ("FOO=", ["FOO": ""]),
-            ("FOO=a # b\n", ["FOO": "a # b"]),
-            ("FOO=a\"b'c\n", ["FOO": "a\"b'c"]),
-            ("FOO=a\rb\r\r\nBAR=c\n", ["FOO": "a\rb\r", "BAR": "c"]),
-            ("FOO='a' # b\nBAR=\"c\"\t# d\nBAZ=e\n", ["FOO": "a", "BAR": "c", "BAZ": "e"]),
-            ("FOO=\"\"\nBAR=''\n", ["FOO": "", "BAR": ""]),
-            ("FOO=\"a\\rb\"\n", ["FOO": "a\rb"]),
-            ("_A.b-1=c\n", ["_A.b-1": "c"]),
-            ("export\t FOO=bar\n", ["FOO": "bar"]),
-            ("export=bar\n", ["export": "bar"]),
-            ("FOO=caf\u{E9}\n", ["FOO": "caf\u{E9}"]),
-        ] as [(String, [String: String])])
+        @Test(
+            arguments: [
+                ("", [:]),
+                ("# only a comment", [:]),
+                (" \t", [:]),
+                ("FOO=bar", ["FOO": "bar"]),
+                ("FOO=", ["FOO": ""]),
+                ("FOO=a # b\n", ["FOO": "a # b"]),
+                ("FOO=a\"b'c\n", ["FOO": "a\"b'c"]),
+                ("FOO=a\rb\r\r\nBAR=c\n", ["FOO": "a\rb\r", "BAR": "c"]),
+                ("FOO='a' # b\nBAR=\"c\"\t# d\nBAZ=e\n", ["FOO": "a", "BAR": "c", "BAZ": "e"]),
+                ("FOO=\"\"\nBAR=''\n", ["FOO": "", "BAR": ""]),
+                ("FOO=\"a\\rb\"\n", ["FOO": "a\rb"]),
+                ("_A.b-1=c\n", ["_A.b-1": "c"]),
+                ("export\t FOO=bar\n", ["FOO": "bar"]),
+                ("export=bar\n", ["export": "bar"]),
+                ("FOO=caf\u{E9}\n", ["FOO": "caf\u{E9}"]),
+            ] as [(String, [String: String])]
+        )
         func `Each form of a line gives exactly its variables`(text: String, values: [String: String]) throws {
             #expect(try Environment.Dotenv(parsing: text).values == values)
         }
 
-        @Test(arguments: [
-            ("\n# comment\n\n1FOO=bar", .invalidKey(line: 4)),
-            ("FOO=bar\r\n=baz", .invalidKey(line: 2)),
-            ("export 1FOO=bar", .invalidKey(line: 1)),
-            ("FOO='a\nb'\nBAR", .missingSeparator(line: 3)),
-            ("export FOO", .missingSeparator(line: 1)),
-            ("export", .missingSeparator(line: 1)),
-            ("FOO='a\nb' c", .missingSeparator(line: 2)),
-            ("FOO=\"a\nb\" c", .missingSeparator(line: 2)),
-            ("\nFOO=\"a\nb", .unterminatedQuote(line: 2)),
-            ("\nFOO='a\nb", .unterminatedQuote(line: 2)),
-            ("FOO=\"", .unterminatedQuote(line: 1)),
-            ("FOO='", .unterminatedQuote(line: 1)),
-            ("\nFOO=\"a\\", .unterminatedQuote(line: 2)),
-            ("FOO=\"a\nb\\z\"", .invalidEscape(line: 2)),
-        ] as [(String, Environment.Dotenv.Error)])
+        @Test(
+            arguments: [
+                ("\n# comment\n\n1FOO=bar", .invalidKey(line: 4)),
+                ("FOO=bar\r\n=baz", .invalidKey(line: 2)),
+                ("export 1FOO=bar", .invalidKey(line: 1)),
+                ("FOO='a\nb'\nBAR", .missingSeparator(line: 3)),
+                ("export FOO", .missingSeparator(line: 1)),
+                ("export", .missingSeparator(line: 1)),
+                ("FOO='a\nb' c", .missingSeparator(line: 2)),
+                ("FOO=\"a\nb\" c", .missingSeparator(line: 2)),
+                ("\nFOO=\"a\nb", .unterminatedQuote(line: 2)),
+                ("\nFOO='a\nb", .unterminatedQuote(line: 2)),
+                ("FOO=\"", .unterminatedQuote(line: 1)),
+                ("FOO='", .unterminatedQuote(line: 1)),
+                ("\nFOO=\"a\\", .unterminatedQuote(line: 2)),
+                ("FOO=\"a\nb\\z\"", .invalidEscape(line: 2)),
+            ] as [(String, Environment.Dotenv.Error)]
+        )
         func `Each malformed text names its first line that is wrong`(text: String, error: Environment.Dotenv.Error) {
             #expect(throws: error) { try Environment.Dotenv(parsing: text) }
         }
