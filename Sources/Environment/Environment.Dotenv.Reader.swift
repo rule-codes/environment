@@ -76,11 +76,8 @@ extension Environment.Dotenv.Reader {
         }
         skipSpace()
         switch rest.first {
-        case nil, Self.newline:
+        case nil, Self.newline, Self.hash:
             break
-
-        case Self.hash:
-            skipLine()
 
         default:
             throw .missingSeparator(line: line)
