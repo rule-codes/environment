@@ -41,12 +41,12 @@ extension Environment {
     }
 
     private static func names(runner argument: Swift.String) -> Bool {
-        if argument == "--testing-library" { return true }
-        let start = argument.lastIndex(of: "/").map { argument.index(after: $0) } ?? argument.startIndex
-        let name = argument[start...]
-        return name == "swiftpm-testing-helper"
-            || name.hasSuffix("-test-runner")
-            || name == "xctest"
-            || name.hasSuffix(".xctest")
+        argument == "--testing-library"
+            || argument == "swiftpm-testing-helper"
+            || argument.hasSuffix("/swiftpm-testing-helper")
+            || argument.hasSuffix("-test-runner")
+            || argument == "xctest"
+            || argument.hasSuffix("/xctest")
+            || argument.hasSuffix(".xctest")
     }
 }

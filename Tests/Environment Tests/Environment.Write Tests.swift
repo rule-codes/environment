@@ -44,5 +44,11 @@ extension `Environment.Write Tests` {
             #expect(Environment.read(name) == "second")
             try Environment.write.unset(name.rawValue)
         }
+
+        @Test(arguments: ["", "A=B"])
+        func `a name the system refuses is an error to write and to unset`(name: String) {
+            #expect(throws: Kernel.Environment.Error.self) { try Environment.write(name, to: "value") }
+            #expect(throws: Kernel.Environment.Error.self) { try Environment.write.unset(name) }
+        }
     }
 }

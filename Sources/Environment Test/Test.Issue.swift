@@ -1,11 +1,17 @@
 #if Test
     internal import Kernel_Loader
+    internal import Synchronization
     public import Test
 
     extension Test.Issue {
 
-        // SAFETY: set once, by the adapter's install function, which `resolve` calls exactly once before any read.
-        nonisolated(unsafe) public static var record: (@Sendable (Test.Issue) -> Void)?
+        // SAFETY: a Mutex, not an actor: `report` is synchronous and runs on any thread; it guards only the read and the write of this one closure, never its call.
+        private static let recorder = Mutex<(@Sendable (Test.Issue) -> Void)?>(nil)
+
+        package static var record: (@Sendable (Test.Issue) -> Void)? {
+            get { recorder.withLock { $0 } }
+            set { recorder.withLock { $0 = newValue } }
+        }
 
         @TaskLocal public static var capture: (@Sendable (Test.Issue) -> Void)?
 
@@ -15,7 +21,7 @@
                 return
             }
             _ = Test.Issue.resolve
-            guard let record = unsafe Test.Issue.record else {
+            guard let record = Test.Issue.record else {
                 print(description)
                 return
             }
@@ -23,7 +29,7 @@
         }
 
         internal static let resolve: Void = {
-            guard unsafe record == nil else { return }
+            guard record == nil else { return }
             #if !os(WASI)
                 let symbol: UnsafeRawPointer
                 do throws(Loader.Error) {

@@ -37,4 +37,51 @@ import Testing
         #expect(read == "value")
         #expect(Environment.task.read(name) == nil)
     }
+
+    private struct Failure: Swift.Error, Equatable {}
+
+    @Test func `the error of a body leaves the overlay`() async {
+        let name = "__TEST_ENV_TASK_THROWS__"
+        #expect(throws: Failure()) {
+            try Environment.overlay([name: "value"]) { () throws(Failure) in throw Failure() }
+        }
+        await #expect(throws: Failure()) {
+            try await Environment.overlay([name: "value"]) { () async throws(Failure) in throw Failure() }
+        }
+        #expect(Environment.task.overlay() == nil)
+    }
+
+    @Test func `a variable outside the overlay is the process's own`() throws {
+        let name = "__TEST_ENV_TASK_PROCESS__"
+        try Environment.write(name, to: "process")
+        Environment.overlay(["__TEST_ENV_TASK_OTHER__": "overlay"]) {
+            #expect(Environment.task.read(name) == "process")
+            #expect(Environment.task.isSet(name))
+            #expect(Environment.task.effective()[name] == "process")
+            #expect(Environment.task.effective()["__TEST_ENV_TASK_OTHER__"] == "overlay")
+            #expect(Environment.Snapshot.current()["__TEST_ENV_TASK_OTHER__"] == nil)
+        }
+        Environment.overlay([name: "overlay"]) {
+            #expect(Environment.task.all()[name] == "overlay")
+            #expect(Environment.Snapshot.effective()[name] == "overlay")
+            #expect(Environment.Snapshot.current()[name] == "process")
+        }
+        try Environment.write.unset(name)
+    }
+
+    @Test(arguments: ["1", "true", "yes", "on", "TRUE", "On"])
+    func `a word for yes is true`(word: String) {
+        #expect(Environment.Snapshot(["A": word]).bool("A") == true)
+    }
+
+    @Test(arguments: ["0", "false", "no", "off", "FALSE", "Off"])
+    func `a word for no is false`(word: String) {
+        #expect(Environment.Snapshot(["A": word]).bool("A") == false)
+    }
+
+    @Test func `another word, or none, is neither`() {
+        #expect(Environment.Snapshot(["A": "2"]).bool("A") == nil)
+        #expect(Environment.Snapshot(["A": ""]).bool("A") == nil)
+        #expect(Environment.Snapshot().bool("A") == nil)
+    }
 }

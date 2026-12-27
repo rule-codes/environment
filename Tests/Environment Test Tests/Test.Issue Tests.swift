@@ -35,6 +35,32 @@
                 #expect(Test::Test.Issue.capture == nil)
             }
 
+            #if os(macOS) || os(Linux) || os(Windows)
+                @Test
+                func `an issue no recorder takes is printed`() async throws {
+                    let result = await #expect(processExitsWith: .success, observing: [\.standardOutputContent]) {
+                        _ = Test::Test.isTesting
+                        Test::Test.Issue.record = nil
+                        Test::Test.Issue(kind: .unconditional(Test::Test.Text("without a recorder"))).report()
+                    }
+                    let output = try #require(result).standardOutputContent
+                    #expect(Swift.String(decoding: output, as: UTF8.self).contains("Unconditional failure: without a recorder"))
+                }
+
+                #if TestApple
+                    @Test
+                    func `an issue outside a running test is printed`() async throws {
+                        let result = await #expect(processExitsWith: .success, observing: [\.standardOutputContent]) {
+                            await Task.detached {
+                                Test::Test.Issue(kind: .unconditional(Test::Test.Text("outside a test"))).report()
+                            }.value
+                        }
+                        let output = try #require(result).standardOutputContent
+                        #expect(Swift.String(decoding: output, as: UTF8.self).contains("Unconditional failure: outside a test"))
+                    }
+                #endif
+            #endif
+
             @Test
             func `a test process knows it is one`() {
                 #expect(Test::Test.isTesting)

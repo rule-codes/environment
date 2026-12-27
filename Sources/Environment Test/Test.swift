@@ -6,7 +6,7 @@
 
         public static let isTesting: Bool = {
             _ = Test.Issue.resolve
-            if unsafe Test.Issue.record != nil { return true }
+            if Test.Issue.record != nil { return true }
             return Environment.runsTests
         }()
     }

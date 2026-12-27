@@ -6,7 +6,7 @@
 
     @c(swift_issue_reporting_install)
     func install() {
-        unsafe Test::Test.Issue.record = { issue in
+        Test::Test.Issue.record = { issue in
             guard Testing.Test.current != nil else {
                 print(issue.description)
                 return
