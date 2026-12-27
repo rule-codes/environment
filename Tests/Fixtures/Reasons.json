@@ -1,0 +1,37 @@
+[
+  {
+    "place": "Sources/Environment Dependency/Environment.Key.swift environment call",
+    "digest": "dd66696a4977d25c-02c6c4f2f92bf783",
+    "claim": "safe",
+    "reason": "The subscript stops only where a value of a key reads the same key while it is being made. liveValue of Environment.Key gives .effective(), which reads the process and the overlay of the task, and testValue gives an empty Snapshot(); both getters are written in this file, and neither reads Dependency.Values.",
+    "writer": 9963
+  },
+  {
+    "place": "Sources/Environment Dependency/Environment.Key.swift environment call",
+    "digest": "c298ee0929d96b6a-02c6c4f2f92bf783",
+    "claim": "safe",
+    "reason": "The subscript stops only where a value of a key reads the same key while it is being made. The setter hands over newValue, a finished Snapshot, and the getters liveValue and testValue of Environment.Key in this file, .effective() and an empty Snapshot(), never read Dependency.Values.",
+    "writer": 9963
+  },
+  {
+    "place": "Sources/Environment Test/Test.Issue.swift unseen",
+    "digest": "6e0dade3b34c5be8-e2b2d802496524e2",
+    "claim": "safe",
+    "reason": "unsafeBitCast stops only where the two sizes differ. symbol is declared in this initializer as an UnsafeRawPointer, and the target is a C function pointer, @convention(c) () -> Void: both are one pointer.",
+    "writer": 9963
+  },
+  {
+    "place": "Sources/Environment/Environment.Task.swift overlay unseen",
+    "digest": "8574731df8958306-268bc97ca10e6da7",
+    "claim": "safe",
+    "reason": "TaskLocal.withValue takes every value and has no precondition; it binds Snapshot(values), runs the closure and takes the binding back. The closure cannot throw: it catches the error of body in a Result.",
+    "writer": 9963
+  },
+  {
+    "place": "Sources/Environment/Environment.Task.swift overlay unseen",
+    "digest": "196197d3ed05fe57-268bc97ca10e6da7",
+    "claim": "safe",
+    "reason": "TaskLocal.withValue takes every value and has no precondition; it binds Snapshot(values), runs the closure and takes the binding back. The closure cannot throw: it catches the error of body in a Result.",
+    "writer": 9963
+  }
+]
