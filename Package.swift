@@ -103,6 +103,7 @@ let package = Package(
         .testTarget(
             name: "Environment Interface Tests",
             dependencies: [
+                .target(name: "Environment"),
                 .target(name: "Environment Interface"),
                 .target(name: "Environment Test"),
                 .product(name: "Interface", package: "interface", condition: .when(traits: ["Interface"])),
@@ -112,6 +113,7 @@ let package = Package(
         .testTarget(
             name: "Environment Test Tests",
             dependencies: [
+                .target(name: "Environment"),
                 .target(name: "Environment Test"),
                 .target(name: "Environment Test Apple"),
                 .product(name: "Test", package: "test"),

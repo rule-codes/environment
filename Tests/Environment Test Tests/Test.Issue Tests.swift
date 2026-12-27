@@ -1,4 +1,5 @@
 #if Test
+    import Environment
     import Environment_Test
     import Environment_Test_Apple
     import Synchronization
@@ -47,6 +48,15 @@
                 }
 
                 #if TestApple
+                    @Test(.timeLimit(.minutes(1)))
+                    func `a preview with the adapter still tests`() async {
+                        await #expect(processExitsWith: .success) {
+                            try Environment.write("XCODE_RUNNING_FOR_PREVIEWS", to: "1")
+                            #expect(!Environment.runsTests)
+                            #expect(Test::Test.isTesting)
+                        }
+                    }
+
                     @Test(.timeLimit(.minutes(1)))
                     func `an issue outside a running test is printed`() async throws {
                         let result = await #expect(processExitsWith: .success, observing: [\.standardOutputContent]) {

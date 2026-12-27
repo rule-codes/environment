@@ -1,4 +1,5 @@
 #if Interface
+    import Environment
     import Environment_Interface
     import Environment_Test
     import Interface
@@ -40,6 +41,13 @@
     }
 
     #if os(macOS) || os(Linux) || os(Windows)
+        @Test(.timeLimit(.minutes(1))) private func `a preview without the adapter does not test`() async {
+            await #expect(processExitsWith: .success) {
+                try Environment.write("XCODE_RUNNING_FOR_PREVIEWS", to: "1")
+                #expect(!Test::Test.isTesting)
+            }
+        }
+
         @Test(.timeLimit(.minutes(1))) private func `an unimplemented operation is printed where no adapter records it`() async throws {
             let result = await #expect(processExitsWith: .success, observing: [\.standardOutputContent]) {
                 Interface.Unimplemented.value(output: Void.self, failure: Never.self, operation: "save")
