@@ -37,14 +37,13 @@
 
             #if os(macOS) || os(Linux) || os(Windows)
                 @Test(.timeLimit(.minutes(1)))
-                func `an issue no recorder takes is printed`() async throws {
+                func `a recorder that is set first is kept`() async throws {
                     let result = await #expect(processExitsWith: .success, observing: [\.standardOutputContent]) {
-                        _ = Test::Test.isTesting
-                        Test::Test.Issue.record = nil
-                        Test::Test.Issue(kind: .unconditional(Test::Test.Text("without a recorder"))).report()
+                        Test::Test.Issue.record = { print("recorded:", $0.description) }
+                        Test::Test.Issue(kind: .unconditional(Test::Test.Text("first"))).report()
                     }
                     let output = try #require(result).standardOutputContent
-                    #expect(Swift.String(decoding: output, as: UTF8.self).contains("Unconditional failure: without a recorder"))
+                    #expect(Swift.String(decoding: output, as: UTF8.self).contains("recorded: Unconditional failure: first"))
                 }
 
                 #if TestApple

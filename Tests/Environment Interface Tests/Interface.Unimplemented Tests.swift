@@ -34,4 +34,21 @@
             ]
         )
     }
+
+    @Test private func `a test process without the adapter knows it is one`() {
+        #expect(Test::Test.isTesting)
+    }
+
+    #if os(macOS) || os(Linux) || os(Windows)
+        @Test(.timeLimit(.minutes(1))) private func `an unimplemented operation is printed where no adapter records it`() async throws {
+            let result = await #expect(processExitsWith: .success, observing: [\.standardOutputContent]) {
+                Interface.Unimplemented.value(output: Void.self, failure: Never.self, operation: "save")
+            }
+            let output = try #require(result).standardOutputContent
+            #expect(
+                Swift.String(decoding: output, as: UTF8.self)
+                    .contains("Unconditional failure: Unimplemented interface operation: save")
+            )
+        }
+    #endif
 #endif
