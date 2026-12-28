@@ -41,10 +41,11 @@
     }
 
     #if os(macOS) || os(Linux) || os(Windows)
-        @Test(.timeLimit(.minutes(1))) private func `a preview without the adapter does not test`() async {
+        @Test(.timeLimit(.minutes(1))) private func `a preview tests only where an adapter records issues`() async {
             await #expect(processExitsWith: .success) {
                 try Environment.write("XCODE_RUNNING_FOR_PREVIEWS", to: "1")
-                #expect(!Test::Test.isTesting)
+                #expect(!Environment.runsTests)
+                #expect(Test::Test.isTesting == (Test::Test.Issue.record != nil))
             }
         }
 
