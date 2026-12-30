@@ -1,7 +1,9 @@
 #if Interface
     public import Interface
-    import Environment_Test
-    import Test
+    #if !hasFeature(Embedded)
+        import Environment_Test
+        import Test
+    #endif
 
     extension Interface.Unimplemented {
         public static func value<Failure: Swift.Error>(output: Void.Type, failure: Failure.Type, operation: String) throws(Failure) {
@@ -26,8 +28,12 @@
             return AsyncStream { $0.finish() }
         }
 
-        private static func report(_ operation: String) {
-            Test.Issue(kind: .unconditional("Unimplemented interface operation: \(operation)")).report()
+        static func report(_ operation: String) {
+            #if hasFeature(Embedded)
+                print("Unimplemented interface operation: \(operation)")
+            #else
+                Test.Issue(kind: .unconditional("Unimplemented interface operation: \(operation)")).report()
+            #endif
         }
     }
 #endif

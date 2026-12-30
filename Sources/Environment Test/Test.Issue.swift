@@ -1,4 +1,4 @@
-#if Test
+#if Test && !hasFeature(Embedded)
     internal import Kernel_Loader
     internal import Synchronization
     public import Test

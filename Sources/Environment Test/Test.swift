@@ -1,4 +1,4 @@
-#if Test
+#if Test && !hasFeature(Embedded)
     internal import Environment
     public import Test
 
