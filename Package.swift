@@ -55,6 +55,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/source", branch: "main"),
         .package(url: "https://github.com/rule-codes/string", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-9899", branch: "main", traits: ["String"]),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -108,6 +109,7 @@ let package = Package(
                 .target(name: "Environment Test"),
                 .product(name: "Interface", package: "interface", condition: .when(traits: ["Interface"])),
                 .product(name: "Test", package: "test", condition: .when(traits: ["Interface"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["Interface"])),
             ]
         ),
         .testTarget(
@@ -117,6 +119,7 @@ let package = Package(
                 .target(name: "Environment Test"),
                 .target(name: "Environment Test Apple"),
                 .product(name: "Test", package: "test"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .target(
@@ -141,6 +144,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Environment"),
                 .product(name: "Kernel", package: "kernel"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
     ],

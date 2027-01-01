@@ -4,6 +4,7 @@
     import Interface
     import Synchronization
     import Test
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     enum Ledger {
@@ -32,7 +33,7 @@
         }
     }
 
-    @Test(.timeLimit(.minutes(1))) private func `an unimplemented interface reports each operation, its children included`() async {
+    @Test(.hang) private func `an unimplemented interface reports each operation, its children included`() async {
         // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
         let reported = Mutex<[String]>([])
         let capture: @Sendable (Test::Test.Issue) -> Void = { issue in reported.withLock { $0.append(issue.description) } }

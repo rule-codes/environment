@@ -1,5 +1,6 @@
 import Environment
 import Kernel
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 enum `Environment Tests` {}
@@ -61,7 +62,7 @@ extension `Environment Tests` {
             #expect(snapshot.bool("TEXT") == nil)
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `TaskLocal overlay`() async throws {
             let testName = "__TEST_OVERLAY_VAR__"
 

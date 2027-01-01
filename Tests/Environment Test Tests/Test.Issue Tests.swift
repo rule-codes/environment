@@ -4,6 +4,7 @@
     import Environment_Test_Apple
     import Synchronization
     import Test
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     enum `Test.Issue Tests` {}
@@ -22,7 +23,7 @@
                 }
             #endif
 
-            @Test(.timeLimit(.minutes(1)))
+            @Test(.hang)
             func `a captured issue reaches only the task that captures it`() async {
                 // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
                 let captured = Mutex<[Swift.String]>([])
@@ -37,7 +38,7 @@
             }
 
             #if os(macOS) || os(Linux) || os(Windows)
-                @Test(.timeLimit(.minutes(1)))
+                @Test(.hang)
                 func `a recorder that is set first is kept`() async throws {
                     let result = await #expect(processExitsWith: .success, observing: [\.standardOutputContent]) {
                         Test::Test.Issue.record = { print("recorded:", $0.description) }
@@ -48,7 +49,7 @@
                 }
 
                 #if TestApple
-                    @Test(.timeLimit(.minutes(1)))
+                    @Test(.hang)
                     func `a preview with the adapter still tests`() async {
                         await #expect(processExitsWith: .success) {
                             try Environment.write("XCODE_RUNNING_FOR_PREVIEWS", to: "1")
@@ -57,7 +58,7 @@
                         }
                     }
 
-                    @Test(.timeLimit(.minutes(1)))
+                    @Test(.hang)
                     func `an issue outside a running test is printed`() async throws {
                         let result = await #expect(processExitsWith: .success, observing: [\.standardOutputContent]) {
                             await Task.detached {

@@ -5,9 +5,10 @@
     import Interface
     import Synchronization
     import Test
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
-    @Test(.timeLimit(.minutes(1))) private func `every unimplemented fallback reports one issue naming the operation`() async {
+    @Test(.hang) private func `every unimplemented fallback reports one issue naming the operation`() async {
         // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
         let reported = Mutex<[String]>([])
         let capture: @Sendable (Test::Test.Issue) -> Void = { issue in reported.withLock { $0.append(issue.description) } }
@@ -41,7 +42,7 @@
     }
 
     #if os(macOS) || os(Linux) || os(Windows)
-        @Test(.timeLimit(.minutes(1))) private func `a preview tests only where an adapter records issues`() async {
+        @Test(.hang) private func `a preview tests only where an adapter records issues`() async {
             await #expect(processExitsWith: .success) {
                 try Environment.write("XCODE_RUNNING_FOR_PREVIEWS", to: "1")
                 #expect(!Environment.runsTests)
@@ -49,7 +50,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1))) private func `an unimplemented operation is printed where no adapter records it`() async throws {
+        @Test(.hang) private func `an unimplemented operation is printed where no adapter records it`() async throws {
             let result = await #expect(processExitsWith: .success, observing: [\.standardOutputContent]) {
                 Interface.Unimplemented.value(output: Void.self, failure: Never.self, operation: "save")
             }
