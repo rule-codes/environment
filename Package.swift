@@ -71,7 +71,7 @@ let package = Package(
             name: "Environment Test Apple",
             dependencies: [
                 .target(name: "Environment Test"),
-                .target(name: "Environment Test Apple Shims", condition: .when(platforms: [.windows], traits: ["TestApple"])),
+                .target(name: "Environment Test Apple Shims", condition: .when(platforms: [.linux, .windows], traits: ["TestApple"])),
                 .product(name: "Test", package: "test", condition: .when(traits: ["TestApple"])),
                 .product(name: "Test Apple", package: "test", condition: .when(traits: ["TestApple"])),
             ]
